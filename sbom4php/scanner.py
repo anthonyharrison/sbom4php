@@ -215,7 +215,7 @@ class PHPScanner:
             self.php_package.set_filesanalysis(False)
             # Assume supplier not known
             self.php_package.set_supplier("UNKNOWN", "NOASSERTION")
-            if originator is not None:
+            if originator:
                 originator = originator[0]["name"]
                 if len(originator.split()) > 3:
                     self.php_package.set_supplier(
@@ -237,7 +237,7 @@ class PHPScanner:
                 self.php_package.set_cpe(
                     f"cpe:2.3:a:{component_supplier.replace(' ', '_').lower()}:{name}:{cpe_version}:*:*:*:*:*:*:*"
                 )
-            if package_licence is not None:
+            if package_licence:
                 package_licence = package_licence[0]
                 license = self.license.find_license(package_licence)
                 if self.debug:
